@@ -142,10 +142,14 @@ gar_set_client <- function(json = Sys.getenv("GAR_CLIENT_JSON"),
             "\noptions(googleAuthR.webapp.client_secret='", getOption("googleAuthR.webapp.client_secret"),"')", 
             level = 2)
   
-  if(activate == "web"){
+  if(activate == "web" && web_json != ""){
     return(web_project_id)
   }
   
-  project_id
+  if(json != ""){
+    return(project_id)
+  }
+  
+  web_project_id
   
 }
